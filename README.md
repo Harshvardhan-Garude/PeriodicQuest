@@ -12,6 +12,22 @@ Harshvardhan Garude. Harshvardhan's recorded feature commits add the bilingual
 quiz modes and periodic puzzle; the Explore screen includes work by Amarnath
 and Dhruv.
 
+## Quiz and puzzle implementation
+
+English and Spanish labels share the same question and answer identities, so
+switching language preserves quiz answers and the puzzle timer. Quick Quiz
+provides five questions with immediate feedback; Challenge Mode provides ten
+questions with results at the end.
+
+[Question generation](app/lib/features/quiz/data/quiz_question_generator.dart)
+builds choices from the element catalog and accepts a seeded random generator
+for reproducible tests. Separate models and repositories track hint use, scoring,
+layer unlocks, and puzzle progress. Scores and progress are held in memory for
+the app session.
+
+The [quiz tests](app/test/features/quiz/) cover question generation, hint limits,
+leaderboard ranking, puzzle progression, and language switching in widget flows.
+
 ## Flutter Setup Instructions
 
 1. Install Flutter SDK from the official docs: [Flutter Install Guide](https://docs.flutter.dev/get-started/install)
